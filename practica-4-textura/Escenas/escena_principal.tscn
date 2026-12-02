@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://bos7423f3us4b"]
+
+[ext_resource type="Script" uid="uid://d2m5sh80yvx25" path="res://Scripts/escena_principal.gd" id="1_wmjee"]
+[ext_resource type="Texture2D" uid="uid://dqe7whfjaw8vn" path="res://Modelos/Grass_Block_TEX.png" id="2_7xruv"]
+[ext_resource type="PackedScene" uid="uid://ct7i5f2r4yb0x" path="res://Escenas/ojo.tscn" id="2_pboj7"]
+[ext_resource type="Script" uid="uid://c8oftnd33sht7" path="res://Scripts/enderman.gd" id="2_ripk3"]
+[ext_resource type="ArrayMesh" uid="uid://cnlnco3gbe4wm" path="res://Modelos/Grass_Block.obj" id="2_s6hsl"]
+[ext_resource type="Texture2D" uid="uid://c1kta6pjpbdb0" path="res://Texturas/wood.jpeg" id="2_urrwd"]
+[ext_resource type="Texture2D" uid="uid://bsvr6buv8f6ki" path="res://Texturas/normal_map.jpeg" id="3_i38m2"]
+[ext_resource type="Texture2D" uid="uid://c3ec6rwu3lwef" path="res://Texturas/ceramic.jpeg" id="3_p0q1u"]
+[ext_resource type="Texture2D" uid="uid://cp2xqck4gmlwc" path="res://Texturas/metallic.jpeg" id="5_p0q1u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0x7h"]
+albedo_texture = ExtResource("5_p0q1u")
+metallic = 1.0
+roughness = 0.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ne1xs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85488"]
+albedo_color = Color(0.054768264, 0.7704002, 0.4835664, 1)
+roughness = 0.85
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7xruv"]
+
+[sub_resource type="Environment" id="Environment_ne1xs"]
+background_mode = 1
+background_color = Color(0.27603027, 0.15179515, 0.2519518, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.71158606, 0.05730813, 0.49198252, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xruv"]
+albedo_texture = ExtResource("2_7xruv")
+
+[node name="Escena principal" type="Node3D" unique_id=1453399444]
+script = ExtResource("1_wmjee")
+textura_madera = ExtResource("2_urrwd")
+textura_ceramica = ExtResource("3_p0q1u")
+mapa_normales = ExtResource("3_i38m2")
+
+[node name="Pared" type="MeshInstance3D" parent="." unique_id=1691965576]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 0, 0, -9)
+material_override = SubResource("StandardMaterial3D_a0x7h")
+mesh = SubResource("PlaneMesh_ne1xs")
+
+[node name="Suelo" type="MeshInstance3D" parent="." unique_id=1889095127]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_85488")
+mesh = SubResource("PlaneMesh_7xruv")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1957883519]
+environment = SubResource("Environment_ne1xs")
+
+[node name="Luces" type="Node3D" parent="." unique_id=492675079]
+
+[node name="LuzDireccionalSol" type="DirectionalLight3D" parent="Luces" unique_id=833286010]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 10, 10, 10)
+visible = false
+shadow_enabled = true
+
+[node name="LuzOmni" type="OmniLight3D" parent="Luces" unique_id=1146740645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1139493, 5, 0)
+visible = false
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="LuzSpotFoco" type="SpotLight3D" parent="Luces" unique_id=1205120036]
+transform = Transform3D(-0.969892, 0, 0.24353537, 0.04499124, 0.982787, 0.17917992, -0.2393434, 0.18474212, -0.9531973, 5.711898, 3.7288108, -4.338075)
+visible = false
+light_energy = 10.0
+shadow_enabled = true
+spot_range = 8.0
+
+[node name="GrassBlock" type="MeshInstance3D" parent="." unique_id=1373997929]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 3.5)
+material_override = SubResource("StandardMaterial3D_7xruv")
+mesh = ExtResource("2_s6hsl")
+
+[node name="PivoteCamara" type="Node3D" parent="." unique_id=1197741382]
+
+[node name="Camera3D" type="Camera3D" parent="PivoteCamara" unique_id=309417898]
+transform = Transform3D(1, 0, 0, 0, 0.9233905, 0.38386214, 0, -0.38386214, 0.9233905, 0, 7.43968, 7.9548693)
+
+[node name="Enderman" type="Node3D" parent="." unique_id=1227760271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+script = ExtResource("2_ripk3")
+
+[node name="Cuerpo" type="Node3D" parent="Enderman" unique_id=1587805067]
+
+[node name="Cabeza" type="Node3D" parent="Enderman/Cuerpo" unique_id=1534594048]
+
+[node name="BrazoIzq" type="Node3D" parent="Enderman/Cuerpo" unique_id=1880597876]
+
+[node name="BrazoDer" type="Node3D" parent="Enderman/Cuerpo" unique_id=1937869800]
+
+[node name="PiernaIzq" type="Node3D" parent="Enderman" unique_id=623149919]
+
+[node name="PiernaDer" type="Node3D" parent="Enderman" unique_id=990453280]
+
+[node name="Enderman2" type="Node3D" parent="." unique_id=572245844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+script = ExtResource("2_ripk3")
+tipo_material = 3
+
+[node name="Cuerpo" type="Node3D" parent="Enderman2" unique_id=1905064363]
+
+[node name="Cabeza" type="Node3D" parent="Enderman2/Cuerpo" unique_id=764027343]
+
+[node name="BrazoIzq" type="Node3D" parent="Enderman2/Cuerpo" unique_id=1151259131]
+
+[node name="BrazoDer" type="Node3D" parent="Enderman2/Cuerpo" unique_id=1832885043]
+
+[node name="PiernaIzq" type="Node3D" parent="Enderman2" unique_id=1079573376]
+
+[node name="PiernaDer" type="Node3D" parent="Enderman2" unique_id=480379067]
+
+[node name="Enderman3" type="Node3D" parent="." unique_id=619157684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+script = ExtResource("2_ripk3")
+tipo_material = 2
+
+[node name="Cuerpo" type="Node3D" parent="Enderman3" unique_id=60682350]
+
+[node name="Cabeza" type="Node3D" parent="Enderman3/Cuerpo" unique_id=1016609326]
+
+[node name="BrazoIzq" type="Node3D" parent="Enderman3/Cuerpo" unique_id=80490090]
+
+[node name="BrazoDer" type="Node3D" parent="Enderman3/Cuerpo" unique_id=1775480305]
+
+[node name="PiernaIzq" type="Node3D" parent="Enderman3" unique_id=2026957518]
+
+[node name="PiernaDer" type="Node3D" parent="Enderman3" unique_id=1653423473]
+
+[node name="Ojo" parent="." unique_id=1074861545 instance=ExtResource("2_pboj7")]
+visible = false
